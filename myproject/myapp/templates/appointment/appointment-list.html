@@ -1,0 +1,43 @@
+{% extends 'master/base.html' %}
+
+
+{% block content %}
+
+<div class="card">
+            <h2>Table View</h2>
+            {% include 'master/messages.html' %}
+            <a href="{% url 'add_appoint' %}">Add</a>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient Information</th>
+                        <th>Doctor Information</th>
+                        <th>Appointment Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    {% for all_appointment in all_appointment %}
+                        
+                    
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{all_appointment.patient_information}}</td>
+                        <td>{{all_appointment.doctor_information}}</td>
+                        <td>{{all_appointment.appointment_date}}</td>
+                        <td>{{all_appointment.status}}</td>
+                        <td>
+                            <a href="{% url 'edit_appoint' all_appointment.id %}">Edit</a>
+                            <a href="{% url 'delete_appoint' all_appointment.id %}">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+</div>
+    
+{% endblock content %}
+    

@@ -1,0 +1,36 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+
+<div class="card">
+            <h2>Table View</h2>
+            <a href="{% url 'add_dept' %}">Add</a>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    {% for d in all_dept %}
+                        
+                    
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{d.name}}</td>
+                        <td>{{d.location}}</td>
+                        <td>
+                            <a href="{% url 'edit_dept' d.id %}">Edit</a>
+                            <a href="{% url 'delete_dept' d.id %}">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+{% endblock content %}

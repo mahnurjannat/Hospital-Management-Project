@@ -1,0 +1,33 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+<div class="card">
+            <h2>Individual View</h2>
+
+            <div class="detail-row">
+                <div class="detail-label">Name:</div>
+                <div class="detail-value">{{user.doctor_info.doc_name}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Email:</div>
+                <div class="detail-value">{{user.email}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Name:</div>
+                <div class="detail-value">{{user.doctor_info.specialization}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Name:</div>
+                <div class="detail-value">{{user.doctor_info.phone}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Name:</div>
+                <div class="detail-value">{{user.doctor_info.department}}</div>
+            </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,59 @@
+{% extends 'master/base.html' %}
+
+
+{% block content %}
+
+<div class="card">
+            <h2>Edit Form</h2>
+            {% include 'master/messages.html' %}
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="doctor_information">Doctor Information</label>
+                    <select id="doctor_information" name="doctor_information">
+                        <option value="">-Select--</option>
+                        
+                        {% for doc in doc_data %}
+                        <option value="{{doc.id}}" {% if doc.id == edit_appoint.doctor_information.id %}selected{% endif %}>{{doc.doc_name}}</option>
+                            
+                        {% endfor %}
+                            
+                    </select>
+                </div>
+                <div>
+                    <label for="patient_information">Patient Information</label>
+                    <select id="patient_information" name="patient_information">
+                        <option value="">--Select--</option>
+                        
+                        {% for pat_data in pat_data %}
+                        <option value="{{pat_data.id}}" {% if pat_data.id == edit_appoint.patient_information.id %}selected{% endif %}>{{pat_data.patient_name}}</option>
+                            
+                        {% endfor %}
+                            
+
+                    </select>
+                </div>
+
+                <div>
+                    <div class="form-group">
+                    <label>Appointment Date</label>
+                    <input type="datetime-local" name="appointment_date" value="{{edit_appoint.appointment_date}}" class="form-control" required>
+                </div>
+
+                <div>
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="">-Select--</option>
+                        <option value="pending" {% if edit_appoint.status == 'pending' %}selected{% endif %}>PENDING</option>
+                        <option value="completed" {% if edit_appoint.status == 'completed' %}selected{% endif %}>COMPLETED</option>
+                        <option value="cancelled" {% if edit_appoint.status == 'cancelled' %}selected{% endif %}>CANCELLED</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary">Submit</button>
+                <button class="btn btn-secondary" type="reset">Cancel</button>
+            </form>
+    </div>
+    
+{% endblock content %}
+    

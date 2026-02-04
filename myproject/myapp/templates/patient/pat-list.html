@@ -1,0 +1,47 @@
+{% extends 'master/base.html' %}
+
+
+{% block content %}
+
+<div class="card">
+            <h2>Table View</h2>
+            {% include 'master/messages.html' %}
+            <a href="{% url 'add_pat' %}">Add</a>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Doctor</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    {% for pat in all_pat %}
+                        
+                    
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{pat.patient_name}}</td>
+                        <td>{{pat.age}}</td>
+                        <td>{{pat.gender}}</td>
+                        <td>{{pat.phone}}</td>
+                        <td>{{pat.address}}</td>
+                        <td>{{pat.doctor.doc_name}}</td>
+                        <td>
+                            <a href="{% url 'edit_pat' pat.id %}">Edit</a>
+                            <a href="{% url 'delete_pat' pat.id %}">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+</div>
+    
+{% endblock content %}
+    

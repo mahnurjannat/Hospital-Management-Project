@@ -1,0 +1,53 @@
+{% extends 'master/base.html' %}
+
+
+{% block content %}
+
+<div class="card">
+            <h2>Create Form</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" name="name" value="{{edit_doctor.doc_name}}" placeholder="Enter name">
+                </div>
+
+                <div>
+                    <label for="specialization">Specialization</label>
+                    <select id="specialization" name="specialization">
+                        <option value="eye" >Eye</option>
+                        <option value="neurology" >Neurology</option>
+                        <option value="surgery" >Surgery</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" name="phone" value="{{edit_doctor.phone}}" placeholder="Enter phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="department">User Type</label>
+                    <select id="department" name="department">
+                        <option value="">-select--</option>
+                        
+                        {% for data in dept_data %}
+                        <option value="{{data.id}}" 
+                        {% if data.id == edit_doctor.department.id %}selected
+                            
+                        {% endif %}
+                            >{{data.name}}</option>
+                            
+                        {% endfor %}
+                            
+                    </select>
+                </div>
+
+                <button class="btn btn-primary">Submit</button>
+                <button class="btn btn-secondary" type="reset">Cancel</button>
+            </form>
+    </div>
+    
+{% endblock content %}
+    

@@ -1,0 +1,31 @@
+<nav class="navbar">
+        <div class="logo">MyApp</div>
+        <ul>
+            <li><a href="{% url 'home_page' %}">Home</a></li>
+            
+            
+            {% if user.role == 'staff' %}
+            <li><a href="{% url 'dept_list' %}">Department</a></li>
+            <li><a href="{% url 'doctor_list' %}">Doctor</a></li>
+            <li><a href="{% url 'pat_list' %}">Patient</a></li>
+            <li><a href="{% url 'appoint_list' %}">Appointment</a></li>               
+            {% endif %}
+            
+            
+            {% if user.role == 'doctor' %}
+            
+            <li><a href="{% url 'doctor_profile' %}">Profile</a></li>
+            
+            {% endif %}
+            
+            {% if user.role == 'patient' %}
+            
+            <li><a href="{% url 'patient_profile' %}">Profile</a></li>
+            
+            {% endif %}
+            
+            <li><a href="{% url 'change_pass' %}">Change Password</a></li>
+            <li><a href="{% url 'logout_page' %}">Logout</a></li>
+                
+        </ul>
+    </nav>

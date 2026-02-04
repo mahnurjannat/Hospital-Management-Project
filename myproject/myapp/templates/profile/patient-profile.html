@@ -1,0 +1,38 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+<div class="card">
+            <h2>Individual View</h2>
+
+            <div class="detail-row">
+                <div class="detail-label">Name:</div>
+                <div class="detail-value">{{user.pat_info.patient_name}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Age:</div>
+                <div class="detail-value">{{user.pat_info.age}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Gender:</div>
+                <div class="detail-value">{{user.pat_info.gender}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Phone:</div>
+                <div class="detail-value">{{user.pat_info.phone}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Address:</div>
+                <div class="detail-value">{{user.pat_info.address}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Doctor:</div>
+                <div class="detail-value">{{user.pat_info.doctor}}</div>
+            </div>
+</div>
+
+{% endblock content %}
